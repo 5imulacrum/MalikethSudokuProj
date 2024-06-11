@@ -1,3 +1,11 @@
+# From Original Code
+./output
+./build
+./data
+.vscode
+.idea
+cmake-build-debug
+
 # Prerequisites
 *.d
 
