@@ -1,3 +1,8 @@
+/*Summary:
+ * Header file declaration fo rsource generator.cpp
+ * Available functions:
+ * generateBoard() : Generates random sudoku board, as of now it is generating static board
+ */
 //
 // Created by Keshav Bhandari on 2/8/24.
 //
