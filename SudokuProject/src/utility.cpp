@@ -8,12 +8,19 @@
 #include "../include/sudokuio.h"
 #include "../include/sudoku.h"
 using namespace std;
+/* Summary: The getFileName function takes a given index, and the references for
+ * the beginning of the file destination and the prefix for the file name.
+ * This gives the next file destination to the main().
+ */
 string getFileName(int index, const string &destination, const string &prefix){
     string index_str = to_string(index);
     string index_fill = string(4 - index_str.length(), '0');
     string filename = destination + index_fill + index_str + prefix + ".txt";
     return filename;
 }
+/* Summary: The createAndSave function
+ *
+ */
 void createAndSaveNPuzzles(const int& num_puzzles, const string& destination, const string& prefix){
     int total_success = 0;
     for(int i=0; i < num_puzzles; i++){

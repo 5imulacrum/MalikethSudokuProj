@@ -11,6 +11,9 @@
 #include "../include/sudoku.h"
 
 using namespace std;
+/*
+ *
+ */
 void createFolder(const std::string& folderPath) {
     if (!filesystem::exists(folderPath)) {
         if (filesystem::create_directory(folderPath)) {
