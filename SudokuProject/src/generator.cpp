@@ -1,6 +1,10 @@
 //
 // Created by Keshav Bhandari on 2/8/24.
 //
+/*
+This file focuses on functions that generate or assist in generating a 
+new unsolved sudoku board (a 9x9 array with ~50% of spots empty). 
+*/
 #include "../include/sudoku.h"
 #include "../include/generator.h"
 #include <random>
@@ -27,7 +31,7 @@ int** generateBoard(){
 /*
 Returns a 9x9 sudoku board (a 9x9 array).
 
-Generates empty board, then 'seeds' it by randomly filling 3 diagonal squares. Then fully solves it
+Generates empty board, then 'seeds' it by randomly filling 3 diagonal 3x3 squares. Then fully solves it
 with solveBoard. After it is fully solved, every space on the board has a 50% chance to be set to empty.
 
 Should generate a unique board (at least 17 spots filled) nearly all the time. <17 spots will happen

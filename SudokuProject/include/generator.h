@@ -1,6 +1,10 @@
 //
 // Created by Keshav Bhandari on 2/8/24.
 //
+/*
+This file contains function prototypes for functions in generator.cpp.
+These functions are used to generate a sudoku board.
+*/
 #ifndef SUDOKUPROJECT_GENERATOR_H
 #define SUDOKUPROJECT_GENERATOR_H
 
