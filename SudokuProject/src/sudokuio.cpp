@@ -1,6 +1,11 @@
 //
 // Created by Keshav Bhandari on 2/7/24.
 //
+/*
+This file contains functions definitions used to transfer and stylize sudokus 
+to /data/ from a sudoku board variable (9x9 array), and to transfer and 
+destylize sudokus stored in /data/ to a sudoku board variable (9x9 array).
+*/
 #include <iostream>
 #include <filesystem>
 #include <fstream>

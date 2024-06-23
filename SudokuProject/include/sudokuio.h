@@ -1,6 +1,10 @@
 //
 // Created by Keshav Bhandari on 2/7/24.
 //
+/*
+This file contains functions prototypes for functions in sudokuio.cpp.
+Most functions here deal with files and file I/O of sudokus.
+*/
 #ifndef SUDOKUPROJECT_SUDOKUIO_H
 #define SUDOKUPROJECT_SUDOKUIO_H
 #include<vector>
