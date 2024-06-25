@@ -1,27 +1,44 @@
 //
 // Created by Keshav Bhandari on 2/8/24.
 //
+/*
+This file includes functions used in main to execute the sudoku program. They generate 
+and save, and solve and save sudoku puzzles.
+*/
 #include <iostream>
 #include <string>
 #include <vector>
 #include "../include/generator.h"
 #include "../include/sudokuio.h"
 #include "../include/sudoku.h"
+#include "../include/utility.h"
 using namespace std;
-/* Summary: The getFileName function takes a given index, and the references for
- * the beginning of the file destination and the prefix for the file name.
- * This gives the next file destination to the main().
- */
+
+
 string getFileName(int index, const string &destination, const string &prefix){
+/* 
+Returns a file name using the parameters.
+Example: "data/solutions/0001PUZZLE" using parameters: 
+"destination:[data/solutions/] index:[0001] prefix:[PUZZLE]"
+
+The index can not be larger than 4 digits. Will create an error if index is >=10,000.
+*/
     string index_str = to_string(index);
     string index_fill = string(4 - index_str.length(), '0');
     string filename = destination + index_fill + index_str + prefix + ".txt";
     return filename;
 }
-/* Summary: The createAndSave function
- *
- */
+
 void createAndSaveNPuzzles(const int& num_puzzles, const string& destination, const string& prefix){
+/*
+Generates num_puzzles amount of puzzles using generateBoard(). Saves each one to the destination folder
+using the number of the individual puzzle added to prefix. For example "0001PUZZLE, 0002PUZZLE"
+
+Relies on generateBoard() to generate solvable puzzles. Outputs to console whether each file was successful 
+or not, and at the end, outputs the total number of files written out of the total expected.
+
+num_puzzles can not be larger than 10,000 due to code in getFileName().
+*/
     int total_success = 0;
     for(int i=0; i < num_puzzles; i++){
         int** BOARD = generateBoard();
@@ -37,6 +54,13 @@ void createAndSaveNPuzzles(const int& num_puzzles, const string& destination, co
 }
 
 void solveAndSaveNPuzzles(const int &num_puzzles, const string& source, const string& destination, const string& prefix){
+/*
+Finds and saves all the sudoku txt files in the source folder. Each puzzle is solved using solveBoard, and if a solution is 
+found, the solved puzzle is saved to the destination folder using the prefix and index as the file name.
+The expected amount of puzzles found: num_puzzles, is compared to what is actually found. This information is output to console.
+
+num_puzzles can not be larger than 10,000 due to code in getFileName().
+*/
     int total_success_solve = 0;
     int total_success_write = 0;
     vector<string> path_to_sudokus = getAllSudokuInFolder(source);
