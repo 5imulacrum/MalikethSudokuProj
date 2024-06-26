@@ -1,12 +1,25 @@
 //
 // Created by Keshav Bhandari on 2/7/24.
 //
+/*
+This file holds functions that interact with sudoku boards as 9x9 arrays. 
+These functions are the ones covered in Keshav Bhandari's CS2308 summer 2024 class.
+*/
 #include "../include/sudoku.h"
 #include <iostream>
 using namespace std;
 
 void printBoard(int** BOARD, int r, int c, int k)
 {
+/*
+Takes a sudoku Board, and a row, column, and key of a specific spot.
+Outputs to console a stylized sudoku board with the location of r, c 
+coloured based on the validity of the key.
+
+Loops through the board and outputs to console each piece. Between each 
+3x3 box, a vertical bar or line of periods are inputed between the numbers.
+isValid is used to check the validity of the key to change the color.
+*/
     if(BOARD[r][c]>0) k = 0;
     
     for (int i = 0; i < 9; i++)
@@ -38,6 +51,13 @@ void printBoard(int** BOARD, int r, int c, int k)
 
 bool isValid(int** BOARD, int r, int c, int k)
 {
+/*
+Takes a sudoku board, row, column, and key. Returns a bool based on the validity of
+the key at the row & coloumn.
+
+Checks each row, coloumn, and 3x3 box for a copy of key. Returns false if a copy is found
+Returns true if the key is unique.
+*/
     for (int i = 0; i < 9; i++)
     {
         if (k == BOARD[r][i] || k == BOARD[i][c])
@@ -56,6 +76,19 @@ bool isValid(int** BOARD, int r, int c, int k)
 }
 
 bool solveBoard(int** BOARD, int r, int c){
+/*
+Takes a sudoku board, and a row and coloumn to start at. Attempts to solve
+the sudoku board. Returns a bool based on if the board is solved. If solved, 
+the board will be completed with the correct numbers.
+
+The function is used recursivly by starting at r, c and checking every value 1-9
+using isValid, then once a unique value is found, calls itself to check the next
+spot on the board. If no possible unique value exsists at a location, the 
+function returns false.
+
+This function can create biased solved boards since it always checks the numbers 
+incrementally starting at 1.
+*/
     if(r == 9)
         return true;
     else if(c == 9)
