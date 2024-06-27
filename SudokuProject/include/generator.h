@@ -1,20 +1,29 @@
 /*Summary:
- * Header file declaration fo rsource generator.cpp
- * Available functions:
- * generateBoard() : Generates random sudoku board, as of now it is generating static board
+ * This file includes function prototypes for functions used in generator.cpp
+ * 
+ * These functions assist in generating a new sudoku puzzle in generateBoard()
  */
 //
 // Created by Keshav Bhandari on 2/8/24.
 //
-/*
-This file contains function prototypes for functions in generator.cpp.
-These functions are used to generate a sudoku board.
-*/
+
 #ifndef SUDOKUPROJECT_GENERATOR_H
 #define SUDOKUPROJECT_GENERATOR_H
+void swapVals(int vals[], int index0, int index1);
 
-int randomInt(int, int); //Takes 2 ints. Returns an int between those 2 inclusivly
+void shuffle(int vals[], const int size);
 
-int** generateBoard();  //Returns a 9x9 solvable sudoku board with ~50% spots missing
+void randomizeArr(int vals[], const int size);
 
+int** makeEmptyBoard();
+
+int** getCopy(int** board);
+
+int** hiddenBoard(int** board, int remove = 55);
+
+int** getRandBoard();
+
+int** getDiagonals();
+
+int** generateBoard();
 #endif //SUDOKUPROJECT_GENERATOR_H
