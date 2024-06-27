@@ -1,69 +1,190 @@
-//
-// Created by Keshav Bhandari on 2/8/24.
-//
-/*
-This file focuses on functions that generate or assist in generating a 
-new unsolved sudoku board (a 9x9 array with ~50% of spots empty). 
-*/
-#include "../include/sudoku.h"
-#include "../include/generator.h"
 #include <random>
-#include <algorithm>
+#include "../include/sudoku.h"
 
-using namespace std;
-
-int randomInt(int min, int max) {
-/*
-Returns a random uniformly distributed int between [min and max] inclusive. 
-
-Random numbers are generated using Marsenne Twister prng seeding with random device.
-
-Multithreading might cause duplication. Depends on how the machine gets random_device.
-*/
-    static random_device rd;
-    static mt19937 mt(rd());
-
-    uniform_int_distribution<int> uid(min, max);
-    return uid(mt);
+/* This function is used to swap values in the vals[] array using the
+ * two given indices.
+ */
+void swapVals(int vals[], int index0, int index1)
+{
+    int temp = vals[index0];
+    vals[index0] = vals[index1];
+    vals[index1] = temp;
 }
 
-int** generateBoard(){
-/*
-Returns a 9x9 sudoku board (a 9x9 array).
+/* The shuffle(int[], const int) function swaps the values at indices at random.
+ * (For each index that exists).
+ */
+void shuffle(int vals[], const int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        swapVals(vals, (rand() % size), (rand() % size));
+    }
+}
 
-Generates empty board, then 'seeds' it by randomly filling 3 diagonal 3x3 squares. Then fully solves it
-with solveBoard. After it is fully solved, every space on the board has a 50% chance to be set to empty.
+/* This function sets the vals[] array to a random set of numbers i through
+ * size.
+ * The shuffle(int[], int) function is what makes the randomization.
+ */
+void randomizeArr(int vals[], const int size)
+{
+    for (int i = 1; i <= size; i++)
+    {
+        vals[i - 1] = i;
+    }
+    shuffle(vals, size);
+}
 
-Should generate a unique board (at least 17 spots filled) nearly all the time. <17 spots will happen
-roughly 1 in 100,000,000 times.
-*/
-    // Following initialization is important
-    int** BOARD = new int*[9];
-    for(int i = 0; i < 9; i++){
-        BOARD[i] = new int[9] {0, 0, 0, 0, 0, 0, 0, 0, 0};
-    }//Initialization ends here
+/* The makeEmptyBoard() function creates a new board filled with zeros.
+ * (An empty board);
+ */
+int** makeEmptyBoard()
+{
+    int** board = new int*[9];
+    for (int i = 0; i < 9; i++)
+    {
+        board[i] = new int[9] {0, 0, 0, 0, 0, 0, 0, 0, 0};
+    }
 
-    //Seeds board diagonally
-    for(int k = 0; k < 3; k++){
-        vector<int> vec = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-        random_shuffle(vec.begin(), vec.end());
-        int index = 0;
-        for(int i = k*3; i < (k*3 + 3); i++){
-            for(int j = k*3; j < (k*3 + 3); j++){
-                BOARD[i][j] = vec[index];
-                index++;
+    return board;
+}
+
+/* The getCopy(int** board) function creates a copy of the board that is
+ * passed into it.
+ *
+ * @return - Returns a copied board.
+ */
+int** getCopy(int** board)
+{
+    int** newBoard = makeEmptyBoard();
+    for (int rows = 0; rows < 9; rows++)
+    {
+        for (int cols = 0; cols < 9; cols++)
+        {
+            newBoard[rows][cols] = board[rows][cols];
+        }
+    }
+    return newBoard;
+}
+
+/* The hiddenBoard() function hides values on a copy of the board.
+ * The copied board is returned with some values hidden.
+ *
+ * @return - Returns a playable board.
+ */
+int** hiddenBoard(int** board, int remove = 55)
+{
+    const int NUM_OF_BOXES_IN_BOARD = 81;
+    int numIndex[NUM_OF_BOXES_IN_BOARD];
+    randomizeArr(numIndex, NUM_OF_BOXES_IN_BOARD);
+
+    int rows, cols;
+
+    int** playableBoard = getCopy(board);
+
+    for (int i = 0; i < NUM_OF_BOXES_IN_BOARD && i < remove; i++)
+    {
+        int index = numIndex[i] - 1;
+        //(This determines which row and column to remove from).
+        rows = index / 9;
+        cols = index % 9;
+
+        playableBoard[rows][cols] = 0;
+    }
+    return playableBoard;
+}
+
+/* The getRandBoard() function returns a full Sudoku board that
+ * has been filled with random values.
+ */
+int** getRandBoard()
+{
+    int** board = makeEmptyBoard();
+    int values[9];
+
+    for (int rows = 0; rows < 9; rows++)
+    {
+        randomizeArr(values, 9);
+        for (int i = 0; i < 9; i++)
+        {
+            if (isValid(board, rows, rows, values[i]))
+            {
+                board[rows][rows] = values[i];
+                break;
             }
         }
     }
 
-    //Fills entire board
-    solveBoard(BOARD, 0, 0);
-
-    //Loops through all positions and set a position to 0 with 50% chance
-    for(int r = 0; r < 9; r++){
-        for(int c = 0; c < 9; c++){
-            if(randomInt(0, 1) == 0) BOARD[r][c] = 0;
+    for(int rows = 0; rows < 9; rows++)
+    {
+        randomizeArr(values, 9);
+        for (int i = 0; i < 9; i++)
+        {
+            if (isValid(board, rows, 8 - rows, values[i]))
+            {
+                board[rows][8 - rows] = values[i];
+                break;
+            }
         }
     }
-    return BOARD;
+    solveBoard(board, 0, 0);
+
+    return board;
+}
+
+/* The getDiagonals function fills in the diagonal boxes with
+ * random values and sets them on the board.
+ */
+int** getDiagonals()
+{
+    int** board = makeEmptyBoard();
+    int values[9];
+
+    //One.
+    randomizeArr(values, 9);
+    for(int i = 0; i < 9; i++)
+    {
+        int rows = i / 3;
+        int cols = i % 3;
+
+        board[rows][cols] = values[i];
+    }
+
+    //Two.
+    randomizeArr(values, 9);
+    for(int i = 0; i < 9; i++)
+    {
+        int rows = i / 3 + 3;
+        int cols = i % 3 + 3;
+
+        board[rows][cols] = values[i];
+    }
+
+    //Three.
+    randomizeArr(values, 9);
+    for(int i = 0; i < 9; i++)
+    {
+        int rows = (i / 3) + 6;
+        int cols = (i % 3) + 6;
+
+        board[rows][cols] = values[i];
+    }
+    solveBoard(board, 0, 0);
+
+    return board;
+}
+
+/*
+ * Revised generateBoard() function.
+ * This function creates a random Sudoku board, and then erases multiple values
+ * to make a board that can be played.
+ *
+ * @return - int** playableBoard[9][9].
+ */
+int** generateBoard()
+{
+    int** board = getDiagonals();
+    int** playableBoard = hiddenBoard(board);
+
+    return playableBoard;
 }
