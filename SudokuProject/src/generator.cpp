@@ -1,3 +1,4 @@
+/*This file includes functions involved in generating a new sudoku puzzle.*/
 #include <random>
 #include "../include/sudoku.h"
 
